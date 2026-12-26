@@ -1,0 +1,4 @@
+ALTER TABLE public.profiles ADD CONSTRAINT profiles_display_name_length CHECK (display_name IS NULL OR length(display_name) <= 100), ADD CONSTRAINT profiles_phone_length CHECK (phone IS NULL OR length(phone) <= 30), ADD CONSTRAINT profiles_page_name_length CHECK (page_name IS NULL OR length(page_name) <= 100), ADD CONSTRAINT profiles_presentation_length CHECK (presentation IS NULL OR length(presentation) <= 300), ADD CONSTRAINT profiles_signature_length CHECK (signature IS NULL OR length(signature) <= 200);
+CREATE UNIQUE INDEX user_platforms_known_unique_idx ON public.user_platforms (user_id, platform_key) WHERE custom_name IS NULL;
+REVOKE UPDATE ON public.generation_contents FROM authenticated;
+GRANT UPDATE (current_titles, current_message, current_cta, edited_at) ON public.generation_contents TO authenticated;

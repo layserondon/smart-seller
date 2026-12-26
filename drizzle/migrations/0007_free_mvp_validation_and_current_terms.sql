@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.current_legal_version(document_type text) RETURNS text LANGUAGE sql IMMUTABLE SET search_path=public,pg_temp AS $$ SELECT CASE WHEN document_type IN ('terms','privacy') THEN '2026-12-22.preliminar' ELSE NULL END $$;
+CREATE OR REPLACE FUNCTION public.mvp_validation_active() RETURNS boolean LANGUAGE sql IMMUTABLE SET search_path=public,pg_temp AS $$ SELECT true $$;
+REVOKE ALL ON FUNCTION public.mvp_validation_active() FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.mvp_validation_active() TO authenticated,service_role;
+CREATE OR REPLACE FUNCTION public.normalize_subscription_cancellation() RETURNS trigger LANGUAGE plpgsql SET search_path=public,pg_temp AS $$ BEGIN IF public.mvp_validation_active() THEN IF NEW.provider_customer_id IS NOT NULL OR NEW.provider_subscription_id IS NOT NULL THEN RAISE EXCEPTION 'Cobrança desativada durante a validação gratuita'; END IF; NEW.cancel_at_period_end:=true; ELSIF NEW.status='cancelled' THEN NEW.cancel_at_period_end:=true; END IF; RETURN NEW; END $$;
+UPDATE public.subscriptions SET cancel_at_period_end=true WHERE cancel_at_period_end=false;

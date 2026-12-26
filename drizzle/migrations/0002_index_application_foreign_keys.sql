@@ -1,0 +1,15 @@
+CREATE INDEX product_links_product_user_fk_idx ON public.product_links (product_id, user_id);
+CREATE INDEX product_categories_product_user_fk_idx ON public.product_categories (product_id, user_id);
+CREATE INDEX product_categories_category_user_fk_idx ON public.product_categories (category_id, user_id);
+CREATE INDEX group_memberships_group_user_fk_idx ON public.group_memberships (group_id, user_id);
+CREATE INDEX group_memberships_audience_user_fk_idx ON public.group_memberships (audience_id, user_id);
+CREATE INDEX generations_product_user_fk_idx ON public.generations (product_id, user_id);
+CREATE INDEX generations_link_product_user_fk_idx ON public.generations (product_link_id, product_id, user_id);
+CREATE INDEX generations_audience_user_fk_idx ON public.generations (audience_id, user_id);
+CREATE INDEX generation_contents_generation_user_fk_idx ON public.generation_contents (generation_id, user_id);
+CREATE INDEX batch_items_batch_job_user_fk_idx ON public.batch_items (batch_job_id, user_id);
+CREATE INDEX batch_items_product_user_fk_idx ON public.batch_items (product_id, user_id);
+CREATE INDEX batch_items_link_product_user_fk_idx ON public.batch_items (product_link_id, product_id, user_id);
+CREATE INDEX batch_items_audience_user_fk_idx ON public.batch_items (audience_id, user_id);
+CREATE INDEX batch_items_generation_user_fk_idx ON public.batch_items (generation_id, user_id);
+CREATE INDEX shares_content_user_fk_idx ON public.shares (generation_content_id, user_id);

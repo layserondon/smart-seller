@@ -1,0 +1,83 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797634132845,
+      "tag": "0000_create_account_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797634169385,
+      "tag": "0001_create_v1_application_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797634179872,
+      "tag": "0002_index_application_foreign_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797634223310,
+      "tag": "0003_capture_signup_profile_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797634449460,
+      "tag": "0004_restrict_legal_acceptance_helper",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797639116295,
+      "tag": "0005_validate_account_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797813544530,
+      "tag": "0006_foundation_integrity_and_atomic_accounts",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797898819951,
+      "tag": "0007_free_mvp_validation_and_current_terms",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1797985029353,
+      "tag": "0008_separate_generation_and_batch_reference_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797985042754,
+      "tag": "0009_verify_foundation_integrity",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1798290000000,
+      "tag": "0010_smart_seller_product_images",
+      "breakpoints": true
+    }
+  ]
+}
